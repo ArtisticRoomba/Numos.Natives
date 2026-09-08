@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <PackageId>Numos.Natives</PackageId>
+    <Version>0.1.0-alpha.4</Version>
+    <Authors>Numos contributors</Authors>
+    <Description>Managed bindings and prebuilt native libraries for imgui-node-editor.</Description>
+    <PackageTags>imgui;node-editor;native;interop</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/ArtisticRoomba/Numos.Natives</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageOutputPath>$(MSBuildProjectDirectory)/../../artifacts/packages</PackageOutputPath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ImGui.NET" Version="[1.91.6.1]" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../native/imgui/LICENSE.txt" Pack="true" PackagePath="licenses/imgui.txt" />
+    <None Include="../../native/node-editor/LICENSE" Pack="true" PackagePath="licenses/imgui-node-editor" />
+    <None Include="../../native/imgui/LICENSE.txt" Pack="true"
+          PackagePath="contentFiles/any/any/licenses/imgui" PackageCopyToOutput="true" />
+    <None Include="../../native/node-editor/LICENSE" Pack="true"
+          PackagePath="contentFiles/any/any/licenses/imgui-node-editor" PackageCopyToOutput="true" />
+    <None Include="../../artifacts/package-assets/runtimes/**/*"
+          Pack="true" PackagePath="runtimes/%(RecursiveDir)%(Filename)%(Extension)" Visible="false" />
+  </ItemGroup>
+
+  <Target Name="RequireNativePackageAssets" BeforeTargets="Pack">
+    <ItemGroup>
+      <_NumosNativeAssets Include="../../artifacts/package-assets/runtimes/**/*" />
+    </ItemGroup>
+    <Error Condition="'@(_NumosNativeAssets)' == ''"
+           Text="No native assets were staged. Run eng/build-native.sh or download the release workflow artifacts before packing." />
+    <Error Condition="'$(RequireAllNativeAssets)' == 'true' and !Exists('../../artifacts/package-assets/runtimes/linux-x64/native/libimgui_node_editor_native.so')"
+           Text="The linux-x64 native asset is missing." />
+    <Error Condition="'$(RequireAllNativeAssets)' == 'true' and !Exists('../../artifacts/package-assets/runtimes/linux-arm64/native/libimgui_node_editor_native.so')"
+           Text="The linux-arm64 native asset is missing." />
+    <Error Condition="'$(RequireAllNativeAssets)' == 'true' and !Exists('../../artifacts/package-assets/runtimes/osx-x64/native/libimgui_node_editor_native.dylib')"
+           Text="The osx-x64 native asset is missing." />
+    <Error Condition="'$(RequireAllNativeAssets)' == 'true' and !Exists('../../artifacts/package-assets/runtimes/osx-arm64/native/libimgui_node_editor_native.dylib')"
+           Text="The osx-arm64 native asset is missing." />
+    <Error Condition="'$(RequireAllNativeAssets)' == 'true' and !Exists('../../artifacts/package-assets/runtimes/win-x64/native/imgui_node_editor_native.dll')"
+           Text="The win-x64 native asset is missing." />
+    <Error Condition="'$(RequireAllNativeAssets)' == 'true' and !Exists('../../artifacts/package-assets/runtimes/win-arm64/native/imgui_node_editor_native.dll')"
+           Text="The win-arm64 native asset is missing." />
+  </Target>
+</Project>
