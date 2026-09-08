@@ -66,6 +66,7 @@ jobs:
           path: artifacts/package-assets
 
   package:
+    environment: nuget-publish
     needs: native
     runs-on: ubuntu-24.04
     permissions:
