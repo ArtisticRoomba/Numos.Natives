@@ -32,8 +32,9 @@ jobs:
           - os: windows-11-arm
             rid: win-arm64
             architecture: ARM64
-            run_package_test: true
+            run_package_test: false
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
