@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <NumosNativesVersion Condition="'$(NumosNativesVersion)' == ''">0.1.0-alpha.4</NumosNativesVersion>
+    <NumosNativesVersion Condition="'$(NumosNativesVersion)' == ''">0.1.4-alpha.1</NumosNativesVersion>
     <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(MSBuildProjectDirectory)/../../artifacts/packages</RestoreAdditionalProjectSources>
   </PropertyGroup>
 
