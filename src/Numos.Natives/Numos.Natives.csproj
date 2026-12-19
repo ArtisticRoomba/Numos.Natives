@@ -7,7 +7,7 @@
     <IsAotCompatible>true</IsAotCompatible>
     <IsTrimmable>true</IsTrimmable>
     <PackageId>Numos.Natives</PackageId>
-    <Version>0.1.4-alpha.1</Version>
+    <Version>0.1.5</Version>
     <Authors>Numos contributors</Authors>
     <Description>Managed bindings and prebuilt native libraries for imgui-node-editor and ImPlot.</Description>
     <PackageTags>imgui;implot;node-editor;native;interop</PackageTags>
